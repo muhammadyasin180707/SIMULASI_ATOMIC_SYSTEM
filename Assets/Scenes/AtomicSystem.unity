@@ -712,7 +712,7 @@ Transform:
   m_GameObject: {fileID: 687948070}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.5, y: 0, z: 0}
+  m_LocalPosition: {x: -2.5, y: 0, z: 0}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -818,6 +818,54 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6197535000446645934, guid: a17e71fbdecb95e4ca27aa8df98757c5, type: 3}
   m_PrefabInstance: {fileID: 5856554775484786647}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &787093037
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 787093038}
+  - component: {fileID: 787093039}
+  m_Layer: 0
+  m_Name: Orbit_L
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &787093038
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787093037}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2091329088}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &787093039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787093037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c778be42f6ccc946bc7706b3a9534ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrbitDrawer
+  pusatOrbit: {fileID: 64969093}
+  radiusOrbit: 4.2
+  jumlahSegmen: 100
+  warnaOrbit: {r: 0.827044, g: 1, b: 1, a: 0.47058824}
 --- !u!1 &788303941
 GameObject:
   m_ObjectHideFlags: 0
@@ -944,7 +992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6684145399956788035, guid: a17e71fbdecb95e4ca27aa8df98757c5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 4.2
       objectReference: {fileID: 0}
     - target: {fileID: 6684145399956788035, guid: a17e71fbdecb95e4ca27aa8df98757c5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -952,7 +1000,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6684145399956788035, guid: a17e71fbdecb95e4ca27aa8df98757c5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6684145399956788035, guid: a17e71fbdecb95e4ca27aa8df98757c5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1111,6 +1159,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1635534563}
+  - component: {fileID: 1635534564}
   m_Layer: 0
   m_Name: Orbit_K
   m_TagString: Untagged
@@ -1133,6 +1182,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2091329088}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1635534564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1635534562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c778be42f6ccc946bc7706b3a9534ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrbitDrawer
+  pusatOrbit: {fileID: 64969093}
+  radiusOrbit: 2.5
+  jumlahSegmen: 100
+  warnaOrbit: {r: 1, g: 1, b: 1, a: 0.47058824}
 --- !u!1 &1754498405
 GameObject:
   m_ObjectHideFlags: 0
@@ -1393,6 +1458,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1635534563}
+  - {fileID: 787093038}
   m_Father: {fileID: 1974368422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3808542479805994853
@@ -1528,7 +1594,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6684145399956788035, guid: a17e71fbdecb95e4ca27aa8df98757c5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.5
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 6684145399956788035, guid: a17e71fbdecb95e4ca27aa8df98757c5, type: 3}
       propertyPath: m_LocalPosition.y
