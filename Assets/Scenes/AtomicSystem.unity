@@ -181,6 +181,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1692563892186785041, guid: 90e438fe8019fc94295bdccd14f64c52, type: 3}
   m_PrefabInstance: {fileID: 7636462}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &48264792
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 48264793}
+  m_Layer: 0
+  m_Name: ElectronContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &48264793
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 48264792}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 976875894}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &64969092
 GameObject:
   m_ObjectHideFlags: 0
@@ -2696,7 +2727,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -2778,6 +2809,7 @@ GameObject:
   m_Component:
   - component: {fileID: 976875894}
   - component: {fileID: 976875896}
+  - component: {fileID: 976875897}
   m_Layer: 0
   m_Name: AtomRoot
   m_TagString: Untagged
@@ -2799,6 +2831,8 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 805217755}
+  - {fileID: 48264793}
+  - {fileID: 1152715973}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &976875896
@@ -2819,6 +2853,30 @@ MonoBehaviour:
   neutronContainer: {fileID: 1049478830}
   particleSpacing: 0.29
   particleScale: 0.45
+--- !u!114 &976875897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976875893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ed1541fa23cd844b303494e253785d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtomElectronController
+  electronPrefab: {fileID: 6197535000446645934, guid: a17e71fbdecb95e4ca27aa8df98757c5, type: 3}
+  electronContainer: {fileID: 48264793}
+  electronScale: 0.18
+  rotationSpeed: 30
+  shellRadii:
+  - 2.2
+  - 3.4
+  - 4.6
+  - 5.8
+  - 7
+  - 8.2
+  - 9.4
 --- !u!1 &1012570685
 GameObject:
   m_ObjectHideFlags: 0
@@ -3124,6 +3182,65 @@ Transform:
   - {fileID: 1881073035}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1152715972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1152715973}
+  - component: {fileID: 1152715974}
+  m_Layer: 0
+  m_Name: OrbitContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1152715973
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1152715972}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 976875894}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1152715974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1152715972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ca7116a46797494aa79c52788498a45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtomOrbitController
+  shellRadii:
+  - 2.2
+  - 3.4
+  - 4.6
+  - 5.8
+  - 7
+  - 8.2
+  - 9.4
+  jumlahSegmen: 100
+  ketebalanOrbit: 0.025
+  orbitMaterial: {fileID: 0}
+  warnaOrbit: {r: 0.1, g: 0.8, b: 1, a: 1}
+  tampilkanDebugLine: 1
+  tampilkanGizmos: 1
+  jumlahKulitDebug: 7
 --- !u!1 &1160682924
 GameObject:
   m_ObjectHideFlags: 0
@@ -3499,6 +3616,8 @@ MonoBehaviour:
   dropdownUnsur: {fileID: 804869216}
   database: {fileID: 1885498660}
   visualController: {fileID: 976875896}
+  electronController: {fileID: 976875897}
+  orbitController: {fileID: 1152715974}
   nomorAtomAwal: 3
 --- !u!1 &1444388756
 GameObject:
@@ -5135,7 +5254,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2091329088
 Transform:
   m_ObjectHideFlags: 0

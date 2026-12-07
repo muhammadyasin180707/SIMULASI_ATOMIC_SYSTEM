@@ -19,6 +19,12 @@ public class AtomInfoHUD : MonoBehaviour
     [Header("Visual Atom")]
     [SerializeField] private AtomVisualController visualController;
 
+    [Header("Visual Elektron")]
+    [SerializeField] private AtomElectronController electronController;
+
+    [Header("Visual Orbit")]
+    [SerializeField] private AtomOrbitController orbitController;
+
     [Header("Initial Element")]
     [SerializeField] private int nomorAtomAwal = 3;
 
@@ -99,7 +105,6 @@ public class AtomInfoHUD : MonoBehaviour
             element.Electron
         );
 
-        // Perbarui visual inti atom
         PerbaruiVisualAtom(element);
     }
 
@@ -128,21 +133,46 @@ public class AtomInfoHUD : MonoBehaviour
             element.Electron
         );
 
-        // Perbarui visual inti atom
         PerbaruiVisualAtom(element);
     }
 
     private void PerbaruiVisualAtom(AtomElementData element)
     {
-        if (visualController == null)
+        // Perbarui inti atom: proton dan neutron.
+        if (visualController != null)
+        {
+            visualController.TampilkanIntiAtom(element);
+        }
+        else
         {
             Debug.LogWarning(
                 "AtomVisualController belum dihubungkan."
             );
-            return;
         }
 
-        visualController.TampilkanIntiAtom(element);
+        // Perbarui jumlah dan posisi elektron.
+        if (electronController != null)
+        {
+            electronController.TampilkanElektron(element.Electron);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "AtomElectronController belum dihubungkan."
+            );
+        }
+
+        // Perbarui garis orbit elektron.
+        if (orbitController != null)
+        {
+            orbitController.TampilkanOrbit(element.Electron);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "AtomOrbitController belum dihubungkan."
+            );
+        }
     }
 
     public void SetAtomData(
