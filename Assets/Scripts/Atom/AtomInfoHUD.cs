@@ -16,6 +16,9 @@ public class AtomInfoHUD : MonoBehaviour
     [SerializeField] private TMP_Dropdown dropdownUnsur;
     [SerializeField] private AtomElementDatabase database;
 
+    [Header("Visual Atom")]
+    [SerializeField] private AtomVisualController visualController;
+
     [Header("Initial Element")]
     [SerializeField] private int nomorAtomAwal = 3;
 
@@ -95,6 +98,9 @@ public class AtomInfoHUD : MonoBehaviour
             element.Neutron,
             element.Electron
         );
+
+        // Perbarui visual inti atom
+        PerbaruiVisualAtom(element);
     }
 
     public void PilihUnsur(int nomorAtom)
@@ -121,6 +127,22 @@ public class AtomInfoHUD : MonoBehaviour
             element.Neutron,
             element.Electron
         );
+
+        // Perbarui visual inti atom
+        PerbaruiVisualAtom(element);
+    }
+
+    private void PerbaruiVisualAtom(AtomElementData element)
+    {
+        if (visualController == null)
+        {
+            Debug.LogWarning(
+                "AtomVisualController belum dihubungkan."
+            );
+            return;
+        }
+
+        visualController.TampilkanIntiAtom(element);
     }
 
     public void SetAtomData(
