@@ -1353,7 +1353,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "SIMULASI SISTEM ATOM\n\nAplikasi ini merupakan media pembelajaran interaktif yang memvisualisasikan struktur atom dalam bentuk objek tiga dimensi.\n\nTUJUAN PEMBELAJARAN\n\n1. Memahami struktur dasar atom.\n2. Mengenali proton, neutron, dan elektron.\n3. Memahami susunan elektron pada kulit atom.\n4. Mengamati pergerakan elektron mengelilingi inti atom.\n\nKOMPONEN ATOM\n\n\u2022 Proton: Partikel bermuatan positif yang berada di dalam inti atom.\n\n\u2022 Neutron: Partikel tidak bermuatan yang berada di dalam inti atom.\n\n\u2022 Elektron: Partikel bermuatan negatif yang berada di sekitar inti atom.\n\nGunakan aplikasi ini untuk mempelajari struktur atom melalui visualisasi dan interaksi secara langsung."
+  m_text: "SIMULASI SISTEM ATOM\n\nSimulasi ini merupakan media pembelajaran interaktif yang memvisualisasikan struktur atom dalam bentuk objek tiga dimensi.\n\nTUJUAN PEMBELAJARAN\n\n1. Memahami struktur dasar atom.\n2. Mengenali proton, neutron, dan elektron.\n3. Memahami susunan elektron pada kulit atom.\n4. Mengamati pergerakan elektron mengelilingi inti atom.\n\nKOMPONEN ATOM\n\n\u2022 Proton: Partikel bermuatan positif yang berada di dalam inti atom.\n\n\u2022 Neutron: Partikel tidak bermuatan yang berada di dalam inti atom.\n\n\u2022 Elektron: Partikel bermuatan negatif yang berada di sekitar inti atom.\n\nGunakan simulasi ini untuk mempelajari struktur atom melalui visualisasi dan interaksi secara langsung."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
