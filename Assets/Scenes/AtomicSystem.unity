@@ -4293,6 +4293,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1522479794}
   - component: {fileID: 1522479795}
+  - component: {fileID: 1522479796}
   m_Layer: 0
   m_Name: CameraManager
   m_TagString: Untagged
@@ -4332,6 +4333,27 @@ MonoBehaviour:
   durasiTransisi: 1.5
   kecepatanFokus: 5
   kecepatanRotasi: 5
+--- !u!114 &1522479796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1522479793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 989f90a5dc0163844be590e0d77b6668, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraOrbitController
+  kameraUtama: {fileID: 330585545}
+  kameraDetail: {fileID: 886116128}
+  cameraSwitcher: {fileID: 1522479795}
+  sensitivitasMouse: 3
+  kecepatanZoom: 5
+  jarakMinimum: 2
+  jarakMaksimum: 30
+  batasSudutAtas: 80
+  batasSudutBawah: -80
 --- !u!1 &1543974259
 GameObject:
   m_ObjectHideFlags: 0
@@ -4870,6 +4892,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AtomObjectSelector
   kameraUtama: {fileID: 330585545}
   cameraSwitcher: {fileID: 1522479795}
+  cameraOrbitController: {fileID: 1522479796}
   layerObjek:
     serializedVersion: 2
     m_Bits: 4294967295

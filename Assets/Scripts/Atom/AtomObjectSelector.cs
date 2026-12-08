@@ -6,6 +6,7 @@ public class AtomObjectSelector : MonoBehaviour
     [Header("Pengaturan Kamera")]
     [SerializeField] private Camera kameraUtama;
     [SerializeField] private CameraSwitcher cameraSwitcher;
+    [SerializeField] private CameraOrbitController cameraOrbitController;
 
     [Header("Pengaturan Seleksi")]
     [SerializeField] private LayerMask layerObjek = ~0;
@@ -105,6 +106,11 @@ public class AtomObjectSelector : MonoBehaviour
                 cameraSwitcher.FokusKeObjek(objekTerpilih.transform);
             }
 
+            if (cameraOrbitController != null)
+            {
+                cameraOrbitController.FokusKeTarget(objekTerpilih.transform);
+            }
+
             Debug.Log("Objek terpilih: " + objekTerpilih.name);
         }
         else
@@ -123,6 +129,11 @@ public class AtomObjectSelector : MonoBehaviour
         if (cameraSwitcher != null)
         {
             cameraSwitcher.HapusFokus();
+        }
+
+        if (cameraOrbitController != null)
+        {
+            cameraOrbitController.HapusTarget();
         }
 
         objekTerpilih = null;
