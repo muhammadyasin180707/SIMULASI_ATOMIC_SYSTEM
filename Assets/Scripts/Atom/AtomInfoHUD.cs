@@ -138,7 +138,6 @@ public class AtomInfoHUD : MonoBehaviour
 
     private void PerbaruiVisualAtom(AtomElementData element)
     {
-        // Perbarui inti atom: proton dan neutron.
         if (visualController != null)
         {
             visualController.TampilkanIntiAtom(element);
@@ -150,7 +149,6 @@ public class AtomInfoHUD : MonoBehaviour
             );
         }
 
-        // Perbarui jumlah dan posisi elektron.
         if (electronController != null)
         {
             electronController.TampilkanElektron(element.Electron);
@@ -162,7 +160,6 @@ public class AtomInfoHUD : MonoBehaviour
             );
         }
 
-        // Perbarui garis orbit elektron.
         if (orbitController != null)
         {
             orbitController.TampilkanOrbit(element.Electron);
@@ -198,5 +195,37 @@ public class AtomInfoHUD : MonoBehaviour
 
         if (textElektron != null)
             textElektron.text = "Elektron: " + elektron;
+    }
+
+    // RESET SIMULASI
+    public void ResetSimulasi()
+    {
+        if (database == null)
+        {
+            Debug.LogWarning("Database belum dihubungkan.");
+            return;
+        }
+
+        int indexAwal = database.Elements.FindIndex(
+            e => e.atomicNumber == nomorAtomAwal
+        );
+
+        if (indexAwal < 0)
+        {
+            Debug.LogWarning(
+                "Unsur awal tidak ditemukan di database."
+            );
+            return;
+        }
+
+        if (dropdownUnsur != null)
+        {
+            dropdownUnsur.SetValueWithoutNotify(indexAwal);
+            dropdownUnsur.RefreshShownValue();
+        }
+
+        PilihUnsur(nomorAtomAwal);
+
+        Debug.Log("Simulasi atom berhasil di-reset.");
     }
 }
