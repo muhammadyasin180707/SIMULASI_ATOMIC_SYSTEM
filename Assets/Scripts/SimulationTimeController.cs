@@ -1,49 +1,173 @@
 
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class SimulationTimeController : MonoBehaviour
 {
+    [Header("Tombol Pause / Resume")]
     public TMP_Text teksTombol;
 
+    [Header("Speed Control")]
+    public Slider sliderKecepatan;
+    public TMP_Text teksKecepatan;
+
+    [Header("Reset Elektron")]
+    public ElectronOrbitAnimator[] daftarElektron;
+
+    [Header("Pengaturan Kecepatan")]
     [Range(0.1f, 100f)]
     public float kecepatanSimulasi = 1f;
 
     private bool sedangPause = false;
 
+    private const float KECEPATAN_MINIMUM = 0.1f;
+    private const float KECEPATAN_MAKSIMUM = 100f;
+
     private void Start()
     {
+        kecepatanSimulasi = Mathf.Clamp(
+            kecepatanSimulasi,
+            KECEPATAN_MINIMUM,
+            KECEPATAN_MAKSIMUM
+        );
+
         Time.timeScale = kecepatanSimulasi;
-        PerbaruiTombol();
+
+        if (sliderKecepatan != null)
+        {
+            sliderKecepatan.minValue = 0f;
+            sliderKecepatan.maxValue = 1f;
+            sliderKecepatan.wholeNumbers = false;
+
+            sliderKecepatan.SetValueWithoutNotify(
+                KecepatanKeNilaiSlider(kecepatanSimulasi)
+            );
+
+            sliderKecepatan.onValueChanged.AddListener(
+                AturKecepatanDariSlider
+            );
+        }
+
+        PerbaruiTampilan();
     }
 
+    // PAUSE DAN RESUME
     public void TogglePauseResume()
     {
         sedangPause = !sedangPause;
 
-        Time.timeScale = sedangPause ? 0f : kecepatanSimulasi;
+        Time.timeScale = sedangPause
+            ? 0f
+            : kecepatanSimulasi;
 
-        PerbaruiTombol();
+        PerbaruiTampilan();
     }
 
-    private void PerbaruiTombol()
+    // MENGATUR KECEPATAN DARI SLIDER
+    public void AturKecepatanDariSlider(float nilaiSlider)
+    {
+        float logKecepatan = Mathf.Lerp(
+            Mathf.Log10(KECEPATAN_MINIMUM),
+            Mathf.Log10(KECEPATAN_MAKSIMUM),
+            nilaiSlider
+        );
+
+        kecepatanSimulasi = Mathf.Pow(10f, logKecepatan);
+
+        if (!sedangPause)
+        {
+            Time.timeScale = kecepatanSimulasi;
+        }
+
+        PerbaruiTampilan();
+    }
+
+    // KONVERSI KECEPATAN KE NILAI SLIDER
+    private float KecepatanKeNilaiSlider(float kecepatan)
+    {
+        return Mathf.InverseLerp(
+            Mathf.Log10(KECEPATAN_MINIMUM),
+            Mathf.Log10(KECEPATAN_MAKSIMUM),
+            Mathf.Log10(
+                Mathf.Clamp(
+                    kecepatan,
+                    KECEPATAN_MINIMUM,
+                    KECEPATAN_MAKSIMUM
+                )
+            )
+        );
+    }
+
+    // MEMPERBARUI TAMPILAN UI
+    private void PerbaruiTampilan()
     {
         if (teksTombol != null)
         {
-            teksTombol.text = sedangPause ? "RESUME" : "PAUSE";
+            teksTombol.text = sedangPause
+                ? "RESUME"
+                : "PAUSE";
+        }
+
+        if (teksKecepatan != null)
+        {
+            teksKecepatan.text =
+                kecepatanSimulasi.ToString("0.0") + "x";
         }
     }
 
-    public void AturKecepatan(float kecepatan)
+    // RESET WAKTU DAN KECEPATAN
+    public void ResetWaktu()
     {
-        kecepatanSimulasi = Mathf.Clamp(kecepatan, 0.1f, 100f);
+        sedangPause = false;
+        kecepatanSimulasi = 1f;
 
-        if (!sedangPause)
-            Time.timeScale = kecepatanSimulasi;
+        Time.timeScale = 1f;
+
+        if (sliderKecepatan != null)
+        {
+            sliderKecepatan.SetValueWithoutNotify(
+                KecepatanKeNilaiSlider(1f)
+            );
+        }
+
+        PerbaruiTampilan();
     }
 
-    private void OnDisable()
+    // RESET SELURUH ELEKTRON DAN SIMULASI
+    public void ResetSimulasi()
     {
+        // Reset waktu dan kecepatan
+        ResetWaktu();
+
+        // Reset rotasi semua elektron
+        if (daftarElektron != null)
+        {
+            foreach (ElectronOrbitAnimator elektron in daftarElektron)
+            {
+                if (elektron != null)
+                {
+                    elektron.ResetPosisiElektron();
+                }
+            }
+        }
+    }
+
+    // MEMERIKSA STATUS PAUSE
+    public bool SedangPause()
+    {
+        return sedangPause;
+    }
+
+    private void OnDestroy()
+    {
+        if (sliderKecepatan != null)
+        {
+            sliderKecepatan.onValueChanged.RemoveListener(
+                AturKecepatanDariSlider
+            );
+        }
+
         Time.timeScale = 1f;
     }
 }
