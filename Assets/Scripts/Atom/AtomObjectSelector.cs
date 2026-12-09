@@ -61,11 +61,23 @@ public class AtomObjectSelector : MonoBehaviour
     void LateUpdate()
     {
         if (objekTerpilih != null && pivotMarker != null)
+        {
             pivotMarker.position = objekTerpilih.transform.position;
+        }
     }
 
     void PilihObjek()
     {
+        // Abaikan klik yang dilakukan pada UI.
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+        {
+            if (UnityEngine.EventSystems.EventSystem.current
+                .IsPointerOverGameObject())
+            {
+                return;
+            }
+        }
+
         Camera kameraRaycast = cameraSwitcher != null
             ? cameraSwitcher.GetKameraAktif()
             : kameraUtama;
@@ -96,8 +108,10 @@ public class AtomObjectSelector : MonoBehaviour
             rendererTerpilih = objekTerpilih.GetComponent<Renderer>();
 
             if (rendererTerpilih == null)
+            {
                 rendererTerpilih =
                     objekTerpilih.GetComponentInChildren<Renderer>();
+            }
 
             if (rendererTerpilih != null)
             {
@@ -106,6 +120,7 @@ public class AtomObjectSelector : MonoBehaviour
 
                 propertyBlockSeleksi.SetColor(BaseColorID, warnaSeleksi);
                 propertyBlockSeleksi.SetColor(ColorID, warnaSeleksi);
+
                 propertyBlockSeleksi.SetColor(
                     EmissionColorID,
                     warnaSeleksi * intensitasEmissionSeleksi
@@ -130,10 +145,13 @@ public class AtomObjectSelector : MonoBehaviour
         }
         else
         {
-            BatalkanSeleksi();
+            // Klik kosong hanya menghilangkan seleksi.
+            // Kamera tidak dikembalikan ke posisi awal.
+            BatalkanSeleksiTanpaResetKamera();
         }
     }
 
+    // MEMBATALKAN SELEKSI DAN FOKUS KAMERA
     void BatalkanSeleksi()
     {
         if (rendererTerpilih != null && propertyBlockAsli != null)
@@ -144,6 +162,19 @@ public class AtomObjectSelector : MonoBehaviour
 
         if (cameraOrbitController != null)
             cameraOrbitController.HapusTarget();
+
+        if (pivotMarker != null)
+            pivotMarker.gameObject.SetActive(false);
+
+        objekTerpilih = null;
+        rendererTerpilih = null;
+    }
+
+    // MEMBATALKAN SELEKSI TANPA MENGUBAH KAMERA
+    void BatalkanSeleksiTanpaResetKamera()
+    {
+        if (rendererTerpilih != null && propertyBlockAsli != null)
+            rendererTerpilih.SetPropertyBlock(propertyBlockAsli);
 
         if (pivotMarker != null)
             pivotMarker.gameObject.SetActive(false);

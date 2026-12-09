@@ -12,8 +12,11 @@ public class SimulationTimeController : MonoBehaviour
     public Slider sliderKecepatan;
     public TMP_Text teksKecepatan;
 
-    [Header("Reset Elektron")]
-    public ElectronOrbitAnimator[] daftarElektron;
+    [Header("Referensi Informasi Atom")]
+    public AtomInfoHUD atomInfoHUD;
+
+    [Header("Referensi Kamera")]
+    public CameraOrbitController cameraOrbitController;
 
     [Header("Pengaturan Kecepatan")]
     [Range(0.1f, 100f)]
@@ -134,22 +137,34 @@ public class SimulationTimeController : MonoBehaviour
         PerbaruiTampilan();
     }
 
-    // RESET SELURUH ELEKTRON DAN SIMULASI
+    // RESET SELURUH SIMULASI
     public void ResetSimulasi()
     {
-        // Reset waktu dan kecepatan
+        // 1. Reset waktu dan kecepatan
         ResetWaktu();
 
-        // Reset rotasi semua elektron
-        if (daftarElektron != null)
+        // 2. Reset unsur dan visualisasi atom
+        if (atomInfoHUD != null)
         {
-            foreach (ElectronOrbitAnimator elektron in daftarElektron)
-            {
-                if (elektron != null)
-                {
-                    elektron.ResetPosisiElektron();
-                }
-            }
+            atomInfoHUD.ResetSimulasi();
+        }
+        else
+        {
+            Debug.LogWarning(
+                "AtomInfoHUD belum dihubungkan!"
+            );
+        }
+
+        // 3. Reset kamera ke posisi awal
+        if (cameraOrbitController != null)
+        {
+            cameraOrbitController.ResetKameraKeAwal();
+        }
+        else
+        {
+            Debug.LogWarning(
+                "CameraOrbitController belum dihubungkan!"
+            );
         }
     }
 

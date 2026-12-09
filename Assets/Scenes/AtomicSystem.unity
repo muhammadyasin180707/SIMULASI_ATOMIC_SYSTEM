@@ -5684,7 +5684,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1933173711}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2085938387}
+        m_TargetAssemblyTypeName: SimulationTimeController, Assembly-CSharp
+        m_MethodName: ResetSimulasi
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1933173711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6015,8 +6027,8 @@ MonoBehaviour:
   teksTombol: {fileID: 410456345}
   sliderKecepatan: {fileID: 1238869794}
   teksKecepatan: {fileID: 1994616189}
-  daftarElektron:
-  - {fileID: 0}
+  atomInfoHUD: {fileID: 1440178271}
+  cameraOrbitController: {fileID: 1522479796}
   kecepatanSimulasi: 1
 --- !u!1 &2103237331
 GameObject:
