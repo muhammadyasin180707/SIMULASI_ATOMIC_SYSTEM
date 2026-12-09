@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [Serializable]
@@ -10,6 +11,7 @@ public class AtomElementData
     public string elementName;
     public string symbol;
     public int massNumber;
+    public string category;
 
     public int Proton => atomicNumber;
     public int Neutron => massNumber - atomicNumber;
@@ -154,6 +156,12 @@ public class AtomElementDatabase : MonoBehaviour
             "Oganesson|Og|294"
         };
 
+        if (data.Length != 118)
+        {
+            Debug.LogError("Jumlah data unsur bukan 118!");
+            return;
+        }
+
         elements.Clear();
 
         for (int i = 0; i < data.Length; i++)
@@ -166,12 +174,52 @@ public class AtomElementDatabase : MonoBehaviour
             element.elementName = parts[0];
             element.symbol = parts[1];
             element.massNumber = int.Parse(parts[2]);
+            element.category = TentukanKategori(element.atomicNumber);
 
             elements.Add(element);
         }
 
         Debug.Log("Database berhasil diisi: " +
-                  elements.Count + " unsur kimia.");
+                  elements.Count + " unsur kimia beserta kategorinya.");
+    }
+
+    private string TentukanKategori(int nomor)
+    {
+        if (new int[] { 1, 6, 7, 8, 15, 16, 34 }.Contains(nomor))
+            return "Nonlogam";
+
+        if (new int[] { 2, 10, 18, 36, 54, 86, 118 }.Contains(nomor))
+            return "Gas Mulia";
+
+        if (new int[] { 3, 11, 19, 37, 55, 87 }.Contains(nomor))
+            return "Logam Alkali";
+
+        if (new int[] { 4, 12, 20, 38, 56, 88 }.Contains(nomor))
+            return "Logam Alkali Tanah";
+
+        if (new int[] { 9, 17, 35, 53, 85, 117 }.Contains(nomor))
+            return "Halogen";
+
+        if (new int[] { 5, 14, 32, 33, 51, 52, 84 }.Contains(nomor))
+            return "Metaloid";
+
+        if (nomor >= 57 && nomor <= 71)
+            return "Lantanida";
+
+        if (nomor >= 89 && nomor <= 103)
+            return "Aktinida";
+
+        if (new int[] { 13, 31, 49, 50, 81, 82, 83, 113, 114, 115, 116 }
+            .Contains(nomor))
+            return "Logam Pasca-Transisi";
+
+        if ((nomor >= 21 && nomor <= 30) ||
+            (nomor >= 39 && nomor <= 48) ||
+            (nomor >= 72 && nomor <= 80) ||
+            (nomor >= 104 && nomor <= 112))
+            return "Logam Transisi";
+
+        return "Belum diklasifikasikan";
     }
 
     public AtomElementData GetByAtomicNumber(int number)

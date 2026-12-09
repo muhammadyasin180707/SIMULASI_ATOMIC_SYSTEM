@@ -5,12 +5,19 @@ using TMPro;
 
 public class AtomInfoHUD : MonoBehaviour
 {
-    [Header("UI Text References")]
+    [Header("UI Text References - Informasi Atom")]
     [SerializeField] private TMP_Text textJudulAtom;
     [SerializeField] private TMP_Text textNamaUnsur;
     [SerializeField] private TMP_Text textNomorAtom;
     [SerializeField] private TMP_Text textProtonNeutron;
     [SerializeField] private TMP_Text textElektron;
+
+    [Header("UI Text References - Informasi Unsur")]
+    [SerializeField] private TMP_Text textJudulInfoUnsur;
+    [SerializeField] private TMP_Text textNamaInfoUnsur;
+    [SerializeField] private TMP_Text textSimbolUnsur;
+    [SerializeField] private TMP_Text textMassaAtom;
+    [SerializeField] private TMP_Text textKategoriUnsur;
 
     [Header("Element Selection")]
     [SerializeField] private TMP_Dropdown dropdownUnsur;
@@ -105,6 +112,7 @@ public class AtomInfoHUD : MonoBehaviour
             element.Electron
         );
 
+        PerbaruiInformasiUnsur(element);
         PerbaruiVisualAtom(element);
     }
 
@@ -133,7 +141,30 @@ public class AtomInfoHUD : MonoBehaviour
             element.Electron
         );
 
+        PerbaruiInformasiUnsur(element);
         PerbaruiVisualAtom(element);
+    }
+
+    private void PerbaruiInformasiUnsur(AtomElementData element)
+    {
+        if (textJudulInfoUnsur != null)
+            textJudulInfoUnsur.text = "INFORMASI UNSUR";
+
+        if (textNamaInfoUnsur != null)
+            textNamaInfoUnsur.text =
+                "Nama: " + element.elementName;
+
+        if (textSimbolUnsur != null)
+            textSimbolUnsur.text =
+                "Simbol: " + element.symbol;
+
+        if (textMassaAtom != null)
+            textMassaAtom.text =
+                "Nomor Massa: " + element.massNumber + " u";
+
+        if (textKategoriUnsur != null)
+            textKategoriUnsur.text =
+                "Kategori: " + element.category;
     }
 
     private void PerbaruiVisualAtom(AtomElementData element)

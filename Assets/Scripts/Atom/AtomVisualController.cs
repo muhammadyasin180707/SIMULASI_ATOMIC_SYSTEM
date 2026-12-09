@@ -1,4 +1,5 @@
 
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,6 +16,11 @@ public class AtomVisualController : MonoBehaviour
     [Header("Visual Settings")]
     [SerializeField] private float particleSpacing = 0.29f;
     [SerializeField] private float particleScale = 0.45f;
+
+    [Header("Animation Settings")]
+    [SerializeField] private float durasiKemunculan = 0.25f;
+
+    private Coroutine animasiAktif;
 
     public void TampilkanIntiAtom(AtomElementData element)
     {
@@ -33,6 +39,12 @@ public class AtomVisualController : MonoBehaviour
             return;
         }
 
+        if (animasiAktif != null)
+        {
+            StopCoroutine(animasiAktif);
+            animasiAktif = null;
+        }
+
         BersihkanContainer(protonContainer);
         BersihkanContainer(neutronContainer);
 
@@ -46,10 +58,10 @@ public class AtomVisualController : MonoBehaviour
         List<Vector3> posisiPartikel =
             BuatSusunanInti(jumlahPartikel);
 
+        List<Transform> partikelBaru = new List<Transform>();
+
         for (int i = 0; i < posisiPartikel.Count; i++)
         {
-            // Membagi proton dan neutron secara merata
-            // sesuai perbandingan jumlah keduanya.
             int protonSebelumnya = Mathf.FloorToInt(
                 i * jumlahProton / (float)jumlahPartikel
             );
@@ -61,27 +73,27 @@ public class AtomVisualController : MonoBehaviour
             bool buatProton =
                 protonBerikutnya > protonSebelumnya;
 
-            GameObject prefab;
-            Transform container;
+            GameObject prefab = buatProton
+                ? protonPrefab
+                : neutronPrefab;
 
-            if (buatProton)
-            {
-                prefab = protonPrefab;
-                container = protonContainer;
-            }
-            else
-            {
-                prefab = neutronPrefab;
-                container = neutronContainer;
-            }
+            Transform container = buatProton
+                ? protonContainer
+                : neutronContainer;
 
             GameObject partikel = Instantiate(prefab, container);
 
             partikel.transform.localPosition = posisiPartikel[i];
             partikel.transform.localRotation = Quaternion.identity;
-            partikel.transform.localScale =
-                Vector3.one * particleScale;
+
+            partikel.transform.localScale = Vector3.zero;
+
+            partikelBaru.Add(partikel.transform);
         }
+
+        animasiAktif = StartCoroutine(
+            AnimasiKemunculan(partikelBaru)
+        );
 
         Debug.Log(
             "Inti atom diperbarui: " +
@@ -91,6 +103,44 @@ public class AtomVisualController : MonoBehaviour
         );
     }
 
+    private IEnumerator AnimasiKemunculan(
+        List<Transform> partikel
+    )
+    {
+        float waktu = 0f;
+
+        while (waktu < durasiKemunculan)
+        {
+            waktu += Time.unscaledDeltaTime;
+
+            float progress = durasiKemunculan <= 0f
+                ? 1f
+                : Mathf.Clamp01(waktu / durasiKemunculan);
+
+            float ukuran = Mathf.SmoothStep(
+                0f,
+                particleScale,
+                progress
+            );
+
+            foreach (Transform objek in partikel)
+            {
+                if (objek != null)
+                    objek.localScale = Vector3.one * ukuran;
+            }
+
+            yield return null;
+        }
+
+        foreach (Transform objek in partikel)
+        {
+            if (objek != null)
+                objek.localScale = Vector3.one * particleScale;
+        }
+
+        animasiAktif = null;
+    }
+
     private List<Vector3> BuatSusunanInti(int jumlahPartikel)
     {
         List<Vector3> posisi = new List<Vector3>();
@@ -98,7 +148,6 @@ public class AtomVisualController : MonoBehaviour
         if (jumlahPartikel <= 0)
             return posisi;
 
-        // Partikel pertama ditempatkan tepat di pusat.
         posisi.Add(Vector3.zero);
 
         int sisaPartikel = jumlahPartikel - 1;
@@ -108,22 +157,18 @@ public class AtomVisualController : MonoBehaviour
 
         while (sisaPartikel > 0)
         {
-            // Kapasitas setiap lapisan bertambah
-            // mengikuti luas permukaan bola.
             int kapasitasLapisan =
                 10 * lapisan * lapisan + 2;
 
             int jumlahPadaLapisan =
                 Mathf.Min(sisaPartikel, kapasitasLapisan);
 
-            // Radius lapisan bertambah secara teratur.
             float radius =
                 particleSpacing * 1.15f * lapisan;
 
             for (int i = 0; i < jumlahPadaLapisan; i++)
             {
-                float t =
-                    (i + 0.5f) / jumlahPadaLapisan;
+                float t = (i + 0.5f) / jumlahPadaLapisan;
 
                 float y = 1f - (2f * t);
 

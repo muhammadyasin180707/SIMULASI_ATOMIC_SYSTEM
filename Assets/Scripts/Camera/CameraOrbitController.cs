@@ -9,6 +9,16 @@ public class CameraOrbitController : MonoBehaviour
     public Camera kameraDetail;
     public CameraSwitcher cameraSwitcher;
 
+    [Header("Jarak Awal Kamera")]
+    public float jarakAwalUtama = 20f;
+
+    [Header("Pergeseran Tampilan Awal")]
+    [Range(0f, 0.4f)]
+    public float pergeseranHorizontalUtama = 0.18f;
+
+    [Range(0f, 0.4f)]
+    public float pergeseranHorizontalDetail = 0.18f;
+
     [Header("Pengaturan Orbit")]
     public float sensitivitasMouse = 3f;
     public float batasSudutAtas = 80f;
@@ -128,6 +138,32 @@ public class CameraOrbitController : MonoBehaviour
         return kameraUtama;
     }
 
+    private float GetPergeseranHorizontal(Camera kamera)
+    {
+        if (kamera == kameraDetail)
+            return pergeseranHorizontalDetail;
+
+        return pergeseranHorizontalUtama;
+    }
+
+    private float HitungJarakPergeseran(Camera kamera)
+    {
+        if (kamera == null)
+            return 0f;
+
+        float fraksi = GetPergeseranHorizontal(kamera);
+
+        float setengahSudutVertikal =
+            kamera.fieldOfView * 0.5f * Mathf.Deg2Rad;
+
+        float lebarPandangan =
+            2f * jarak *
+            Mathf.Tan(setengahSudutVertikal) *
+            kamera.aspect;
+
+        return lebarPandangan * fraksi;
+    }
+
     private void TerapkanPosisiKamera(Camera kameraAktif)
     {
         if (kameraAktif == null)
@@ -139,16 +175,24 @@ public class CameraOrbitController : MonoBehaviour
             0f
         );
 
-        // Jika tidak ada objek dipilih,
-        // gunakan pusat atom sebagai titik orbit.
         Vector3 pusat = target != null
             ? target.position
             : Vector3.zero;
 
-        Vector3 titikFokus = pusat + offsetPan;
+        Vector3 titikPivot = pusat + offsetPan;
 
-        Vector3 posisi = titikFokus +
-            rotasi * new Vector3(0f, 0f, -jarak);
+        float pergeseran = target == null
+            ? HitungJarakPergeseran(kameraAktif)
+            : 0f;
+
+        Vector3 posisiRelatif = new Vector3(
+            -pergeseran,
+            0f,
+            -jarak
+        );
+
+        Vector3 posisi = titikPivot +
+            rotasi * posisiRelatif;
 
         kameraAktif.transform.SetPositionAndRotation(
             posisi,
@@ -185,23 +229,11 @@ public class CameraOrbitController : MonoBehaviour
         target = null;
         offsetPan = Vector3.zero;
 
-        // Pusat orbit bebas kembali ke pusat atom.
-        titikkanKePusatAtom();
-    }
-
-    private void titikkanKePusatAtom()
-    {
         Camera kameraAktif = GetKameraAktif();
 
         if (kameraAktif == null)
             return;
 
-        Vector3 arah = kameraAktif.transform.position;
-
-        if (arah.sqrMagnitude < 0.001f)
-            arah = Vector3.back;
-
-        AturSudutDanJarak(arah);
         TerapkanPosisiKamera(kameraAktif);
     }
 
@@ -271,10 +303,8 @@ public class CameraOrbitController : MonoBehaviour
             ? rotasiAwalDetail
             : rotasiAwalUtama;
 
-        kameraAktif.transform.SetPositionAndRotation(
-            posisiAwal,
-            rotasiAwal
-        );
+        if (kameraAktif == null)
+            return;
 
         sudutHorizontal = rotasiAwal.eulerAngles.y;
         sudutVertikal = rotasiAwal.eulerAngles.x;
@@ -288,13 +318,19 @@ public class CameraOrbitController : MonoBehaviour
             batasSudutAtas
         );
 
+        // Main Camera menggunakan jarak lebih jauh.
+        // Detail Camera tetap menggunakan jarak awalnya.
+        jarak = detailAktif
+            ? posisiAwal.magnitude
+            : jarakAwalUtama;
+
         jarak = Mathf.Clamp(
-            posisiAwal.magnitude,
+            jarak,
             jarakMinimum,
             jarakMaksimum
         );
 
-        titikkanKePusatAtom();
+        TerapkanPosisiKamera(kameraAktif);
     }
 
     private void AturSudutDanJarak(Vector3 arah)

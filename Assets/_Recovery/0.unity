@@ -3324,6 +3324,7 @@ MonoBehaviour:
   neutronContainer: {fileID: 1049478830}
   particleSpacing: 0.29
   particleScale: 0.45
+  durasiKemunculan: 0.25
 --- !u!114 &976875897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3340,6 +3341,7 @@ MonoBehaviour:
   electronContainer: {fileID: 48264793}
   electronScale: 0.18
   rotationSpeed: 30
+  durasiKemunculan: 0.25
   shellRadii:
   - 2.2
   - 3.4
@@ -3348,6 +3350,10 @@ MonoBehaviour:
   - 7
   - 8.2
   - 9.4
+  aktifkanTrail: 1
+  trailTime: 1.2
+  trailWidth: 0.12
+  warnaTrail: {r: 0.1, g: 0.75, b: 1, a: 1}
 --- !u!1 &1012570685
 GameObject:
   m_ObjectHideFlags: 0
@@ -3708,6 +3714,7 @@ MonoBehaviour:
   - 9.4
   jumlahSegmen: 100
   ketebalanOrbit: 0.025
+  durasiKemunculan: 0.3
   orbitMaterial: {fileID: 0}
   warnaOrbit: {r: 0.1, g: 0.8, b: 1, a: 1}
   tampilkanDebugLine: 1
@@ -4218,6 +4225,11 @@ MonoBehaviour:
   textNomorAtom: {fileID: 1117481639}
   textProtonNeutron: {fileID: 1543974261}
   textElektron: {fileID: 276610850}
+  textJudulInfoUnsur: {fileID: 0}
+  textNamaInfoUnsur: {fileID: 0}
+  textSimbolUnsur: {fileID: 0}
+  textMassaAtom: {fileID: 0}
+  textKategoriUnsur: {fileID: 0}
   dropdownUnsur: {fileID: 804869216}
   database: {fileID: 1885498660}
   visualController: {fileID: 976875896}
@@ -4692,6 +4704,7 @@ MonoBehaviour:
   kameraUtama: {fileID: 330585545}
   kameraDetail: {fileID: 886116128}
   cameraOrbitController: {fileID: 1522479796}
+  canvasBackground: {fileID: 0}
 --- !u!114 &1522479796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4707,6 +4720,9 @@ MonoBehaviour:
   kameraUtama: {fileID: 330585545}
   kameraDetail: {fileID: 886116128}
   cameraSwitcher: {fileID: 1522479795}
+  jarakAwalUtama: 20
+  pergeseranHorizontalUtama: 0.18
+  pergeseranHorizontalDetail: 0.18
   sensitivitasMouse: 3
   batasSudutAtas: 80
   batasSudutBawah: -80
@@ -5262,6 +5278,11 @@ MonoBehaviour:
   radiusKlik: 0.15
   pivotMarker: {fileID: 846189121}
   ukuranMarker: 0.12
+  textJudulDetail: {fileID: 0}
+  textNamaPartikel: {fileID: 0}
+  textMuatanPartikel: {fileID: 0}
+  textLokasiPartikel: {fileID: 0}
+  textPenjelasanPartikel: {fileID: 0}
 --- !u!1 &1868904851
 GameObject:
   m_ObjectHideFlags: 0
@@ -5449,474 +5470,592 @@ MonoBehaviour:
     elementName: Hydrogen
     symbol: H
     massNumber: 1
+    category: 
   - atomicNumber: 2
     elementName: Helium
     symbol: He
     massNumber: 4
+    category: 
   - atomicNumber: 3
     elementName: Lithium
     symbol: Li
     massNumber: 7
+    category: 
   - atomicNumber: 4
     elementName: Beryllium
     symbol: Be
     massNumber: 9
+    category: 
   - atomicNumber: 5
     elementName: Boron
     symbol: B
     massNumber: 11
+    category: 
   - atomicNumber: 6
     elementName: Carbon
     symbol: C
     massNumber: 12
+    category: 
   - atomicNumber: 7
     elementName: Nitrogen
     symbol: N
     massNumber: 14
+    category: 
   - atomicNumber: 8
     elementName: Oxygen
     symbol: O
     massNumber: 16
+    category: 
   - atomicNumber: 9
     elementName: Fluorine
     symbol: F
     massNumber: 19
+    category: 
   - atomicNumber: 10
     elementName: Neon
     symbol: Ne
     massNumber: 20
+    category: 
   - atomicNumber: 11
     elementName: Sodium
     symbol: Na
     massNumber: 23
+    category: 
   - atomicNumber: 12
     elementName: Magnesium
     symbol: Mg
     massNumber: 24
+    category: 
   - atomicNumber: 13
     elementName: Aluminium
     symbol: Al
     massNumber: 27
+    category: 
   - atomicNumber: 14
     elementName: Silicon
     symbol: Si
     massNumber: 28
+    category: 
   - atomicNumber: 15
     elementName: Phosphorus
     symbol: P
     massNumber: 31
+    category: 
   - atomicNumber: 16
     elementName: Sulfur
     symbol: S
     massNumber: 32
+    category: 
   - atomicNumber: 17
     elementName: Chlorine
     symbol: Cl
     massNumber: 35
+    category: 
   - atomicNumber: 18
     elementName: Argon
     symbol: Ar
     massNumber: 40
+    category: 
   - atomicNumber: 19
     elementName: Potassium
     symbol: K
     massNumber: 39
+    category: 
   - atomicNumber: 20
     elementName: Calcium
     symbol: Ca
     massNumber: 40
+    category: 
   - atomicNumber: 21
     elementName: Scandium
     symbol: Sc
     massNumber: 45
+    category: 
   - atomicNumber: 22
     elementName: Titanium
     symbol: Ti
     massNumber: 48
+    category: 
   - atomicNumber: 23
     elementName: Vanadium
     symbol: V
     massNumber: 51
+    category: 
   - atomicNumber: 24
     elementName: Chromium
     symbol: Cr
     massNumber: 52
+    category: 
   - atomicNumber: 25
     elementName: Manganese
     symbol: Mn
     massNumber: 55
+    category: 
   - atomicNumber: 26
     elementName: Iron
     symbol: Fe
     massNumber: 56
+    category: 
   - atomicNumber: 27
     elementName: Cobalt
     symbol: Co
     massNumber: 59
+    category: 
   - atomicNumber: 28
     elementName: Nickel
     symbol: Ni
     massNumber: 58
+    category: 
   - atomicNumber: 29
     elementName: Copper
     symbol: Cu
     massNumber: 64
+    category: 
   - atomicNumber: 30
     elementName: Zinc
     symbol: Zn
     massNumber: 65
+    category: 
   - atomicNumber: 31
     elementName: Gallium
     symbol: Ga
     massNumber: 70
+    category: 
   - atomicNumber: 32
     elementName: Germanium
     symbol: Ge
     massNumber: 73
+    category: 
   - atomicNumber: 33
     elementName: Arsenic
     symbol: As
     massNumber: 75
+    category: 
   - atomicNumber: 34
     elementName: Selenium
     symbol: Se
     massNumber: 79
+    category: 
   - atomicNumber: 35
     elementName: Bromine
     symbol: Br
     massNumber: 80
+    category: 
   - atomicNumber: 36
     elementName: Krypton
     symbol: Kr
     massNumber: 84
+    category: 
   - atomicNumber: 37
     elementName: Rubidium
     symbol: Rb
     massNumber: 85
+    category: 
   - atomicNumber: 38
     elementName: Strontium
     symbol: Sr
     massNumber: 88
+    category: 
   - atomicNumber: 39
     elementName: Yttrium
     symbol: Y
     massNumber: 89
+    category: 
   - atomicNumber: 40
     elementName: Zirconium
     symbol: Zr
     massNumber: 91
+    category: 
   - atomicNumber: 41
     elementName: Niobium
     symbol: Nb
     massNumber: 93
+    category: 
   - atomicNumber: 42
     elementName: Molybdenum
     symbol: Mo
     massNumber: 96
+    category: 
   - atomicNumber: 43
     elementName: Technetium
     symbol: Tc
     massNumber: 98
+    category: 
   - atomicNumber: 44
     elementName: Ruthenium
     symbol: Ru
     massNumber: 101
+    category: 
   - atomicNumber: 45
     elementName: Rhodium
     symbol: Rh
     massNumber: 103
+    category: 
   - atomicNumber: 46
     elementName: Palladium
     symbol: Pd
     massNumber: 106
+    category: 
   - atomicNumber: 47
     elementName: Silver
     symbol: Ag
     massNumber: 108
+    category: 
   - atomicNumber: 48
     elementName: Cadmium
     symbol: Cd
     massNumber: 112
+    category: 
   - atomicNumber: 49
     elementName: Indium
     symbol: In
     massNumber: 115
+    category: 
   - atomicNumber: 50
     elementName: Tin
     symbol: Sn
     massNumber: 119
+    category: 
   - atomicNumber: 51
     elementName: Antimony
     symbol: Sb
     massNumber: 122
+    category: 
   - atomicNumber: 52
     elementName: Tellurium
     symbol: Te
     massNumber: 128
+    category: 
   - atomicNumber: 53
     elementName: Iodine
     symbol: I
     massNumber: 127
+    category: 
   - atomicNumber: 54
     elementName: Xenon
     symbol: Xe
     massNumber: 131
+    category: 
   - atomicNumber: 55
     elementName: Caesium
     symbol: Cs
     massNumber: 133
+    category: 
   - atomicNumber: 56
     elementName: Barium
     symbol: Ba
     massNumber: 138
+    category: 
   - atomicNumber: 57
     elementName: Lanthanum
     symbol: La
     massNumber: 139
+    category: 
   - atomicNumber: 58
     elementName: Cerium
     symbol: Ce
     massNumber: 140
+    category: 
   - atomicNumber: 59
     elementName: Praseodymium
     symbol: Pr
     massNumber: 141
+    category: 
   - atomicNumber: 60
     elementName: Neodymium
     symbol: Nd
     massNumber: 144
+    category: 
   - atomicNumber: 61
     elementName: Promethium
     symbol: Pm
     massNumber: 145
+    category: 
   - atomicNumber: 62
     elementName: Samarium
     symbol: Sm
     massNumber: 150
+    category: 
   - atomicNumber: 63
     elementName: Europium
     symbol: Eu
     massNumber: 152
+    category: 
   - atomicNumber: 64
     elementName: Gadolinium
     symbol: Gd
     massNumber: 157
+    category: 
   - atomicNumber: 65
     elementName: Terbium
     symbol: Tb
     massNumber: 159
+    category: 
   - atomicNumber: 66
     elementName: Dysprosium
     symbol: Dy
     massNumber: 163
+    category: 
   - atomicNumber: 67
     elementName: Holmium
     symbol: Ho
     massNumber: 165
+    category: 
   - atomicNumber: 68
     elementName: Erbium
     symbol: Er
     massNumber: 167
+    category: 
   - atomicNumber: 69
     elementName: Thulium
     symbol: Tm
     massNumber: 169
+    category: 
   - atomicNumber: 70
     elementName: Ytterbium
     symbol: Yb
     massNumber: 173
+    category: 
   - atomicNumber: 71
     elementName: Lutetium
     symbol: Lu
     massNumber: 175
+    category: 
   - atomicNumber: 72
     elementName: Hafnium
     symbol: Hf
     massNumber: 178
+    category: 
   - atomicNumber: 73
     elementName: Tantalum
     symbol: Ta
     massNumber: 181
+    category: 
   - atomicNumber: 74
     elementName: Tungsten
     symbol: W
     massNumber: 184
+    category: 
   - atomicNumber: 75
     elementName: Rhenium
     symbol: Re
     massNumber: 186
+    category: 
   - atomicNumber: 76
     elementName: Osmium
     symbol: Os
     massNumber: 190
+    category: 
   - atomicNumber: 77
     elementName: Iridium
     symbol: Ir
     massNumber: 192
+    category: 
   - atomicNumber: 78
     elementName: Platinum
     symbol: Pt
     massNumber: 195
+    category: 
   - atomicNumber: 79
     elementName: Gold
     symbol: Au
     massNumber: 197
+    category: 
   - atomicNumber: 80
     elementName: Mercury
     symbol: Hg
     massNumber: 201
+    category: 
   - atomicNumber: 81
     elementName: Thallium
     symbol: Tl
     massNumber: 204
+    category: 
   - atomicNumber: 82
     elementName: Lead
     symbol: Pb
     massNumber: 207
+    category: 
   - atomicNumber: 83
     elementName: Bismuth
     symbol: Bi
     massNumber: 209
+    category: 
   - atomicNumber: 84
     elementName: Polonium
     symbol: Po
     massNumber: 209
+    category: 
   - atomicNumber: 85
     elementName: Astatine
     symbol: At
     massNumber: 210
+    category: 
   - atomicNumber: 86
     elementName: Radon
     symbol: Rn
     massNumber: 222
+    category: 
   - atomicNumber: 87
     elementName: Francium
     symbol: Fr
     massNumber: 223
+    category: 
   - atomicNumber: 88
     elementName: Radium
     symbol: Ra
     massNumber: 226
+    category: 
   - atomicNumber: 89
     elementName: Actinium
     symbol: Ac
     massNumber: 227
+    category: 
   - atomicNumber: 90
     elementName: Thorium
     symbol: Th
     massNumber: 232
+    category: 
   - atomicNumber: 91
     elementName: Protactinium
     symbol: Pa
     massNumber: 231
+    category: 
   - atomicNumber: 92
     elementName: Uranium
     symbol: U
     massNumber: 238
+    category: 
   - atomicNumber: 93
     elementName: Neptunium
     symbol: Np
     massNumber: 237
+    category: 
   - atomicNumber: 94
     elementName: Plutonium
     symbol: Pu
     massNumber: 244
+    category: 
   - atomicNumber: 95
     elementName: Americium
     symbol: Am
     massNumber: 243
+    category: 
   - atomicNumber: 96
     elementName: Curium
     symbol: Cm
     massNumber: 247
+    category: 
   - atomicNumber: 97
     elementName: Berkelium
     symbol: Bk
     massNumber: 247
+    category: 
   - atomicNumber: 98
     elementName: Californium
     symbol: Cf
     massNumber: 251
+    category: 
   - atomicNumber: 99
     elementName: Einsteinium
     symbol: Es
     massNumber: 252
+    category: 
   - atomicNumber: 100
     elementName: Fermium
     symbol: Fm
     massNumber: 257
+    category: 
   - atomicNumber: 101
     elementName: Mendelevium
     symbol: Md
     massNumber: 258
+    category: 
   - atomicNumber: 102
     elementName: Nobelium
     symbol: No
     massNumber: 259
+    category: 
   - atomicNumber: 103
     elementName: Lawrencium
     symbol: Lr
     massNumber: 266
+    category: 
   - atomicNumber: 104
     elementName: Rutherfordium
     symbol: Rf
     massNumber: 267
+    category: 
   - atomicNumber: 105
     elementName: Dubnium
     symbol: Db
     massNumber: 268
+    category: 
   - atomicNumber: 106
     elementName: Seaborgium
     symbol: Sg
     massNumber: 269
+    category: 
   - atomicNumber: 107
     elementName: Bohrium
     symbol: Bh
     massNumber: 270
+    category: 
   - atomicNumber: 108
     elementName: Hassium
     symbol: Hs
     massNumber: 277
+    category: 
   - atomicNumber: 109
     elementName: Meitnerium
     symbol: Mt
     massNumber: 278
+    category: 
   - atomicNumber: 110
     elementName: Darmstadtium
     symbol: Ds
     massNumber: 281
+    category: 
   - atomicNumber: 111
     elementName: Roentgenium
     symbol: Rg
     massNumber: 282
+    category: 
   - atomicNumber: 112
     elementName: Copernicium
     symbol: Cn
     massNumber: 285
+    category: 
   - atomicNumber: 113
     elementName: Nihonium
     symbol: Nh
     massNumber: 286
+    category: 
   - atomicNumber: 114
     elementName: Flerovium
     symbol: Fl
     massNumber: 289
+    category: 
   - atomicNumber: 115
     elementName: Moscovium
     symbol: Mc
     massNumber: 290
+    category: 
   - atomicNumber: 116
     elementName: Livermorium
     symbol: Lv
     massNumber: 293
+    category: 
   - atomicNumber: 117
     elementName: Tennessine
     symbol: Ts
     massNumber: 294
+    category: 
   - atomicNumber: 118
     elementName: Oganesson
     symbol: Og
     massNumber: 294
+    category: 
 --- !u!1 &1894615476
 GameObject:
   m_ObjectHideFlags: 0
@@ -6402,6 +6541,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulationTimeController
   teksTombol: {fileID: 410456345}
+  sliderKecepatan: {fileID: 0}
+  teksKecepatan: {fileID: 0}
+  atomInfoHUD: {fileID: 0}
+  cameraOrbitController: {fileID: 0}
   kecepatanSimulasi: 1
 --- !u!1 &2091329087
 GameObject:

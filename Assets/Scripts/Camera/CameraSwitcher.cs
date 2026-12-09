@@ -10,6 +10,9 @@ public class CameraSwitcher : MonoBehaviour
     [Header("Pengendali Orbit")]
     public CameraOrbitController cameraOrbitController;
 
+    [Header("Background Grid")]
+    public Canvas canvasBackground;
+
     private bool menggunakanKameraDetail = false;
     private bool sedangTransisi = false;
 
@@ -36,6 +39,8 @@ public class CameraSwitcher : MonoBehaviour
 
         kameraUtama.enabled = true;
         kameraDetail.enabled = false;
+
+        PerbaruiBackground();
 
         Debug.Log("CameraSwitcher siap.");
     }
@@ -87,6 +92,8 @@ public class CameraSwitcher : MonoBehaviour
         kameraUtama.enabled = !menggunakanKameraDetail;
         kameraDetail.enabled = menggunakanKameraDetail;
 
+        PerbaruiBackground();
+
         if (cameraOrbitController != null)
         {
             cameraOrbitController.ResetKameraKeAwal();
@@ -99,6 +106,14 @@ public class CameraSwitcher : MonoBehaviour
             ? "KAMERA DETAIL AKTIF"
             : "KAMERA UTAMA AKTIF"
         );
+    }
+
+    private void PerbaruiBackground()
+    {
+        if (canvasBackground == null)
+            return;
+
+        canvasBackground.worldCamera = GetKameraAktif();
     }
 
     public void FokusKeObjek(Transform target)

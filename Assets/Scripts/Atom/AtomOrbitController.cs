@@ -1,4 +1,5 @@
 
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,20 +10,19 @@ public class AtomOrbitController : MonoBehaviour
     [SerializeField]
     private float[] shellRadii =
     {
-        2.2f,
-        3.4f,
-        4.6f,
-        5.8f,
-        7.0f,
-        8.2f,
-        9.4f
+        2.2f, 3.4f, 4.6f, 5.8f,
+        7.0f, 8.2f, 9.4f
     };
 
     [SerializeField] private int jumlahSegmen = 100;
     [SerializeField] private float ketebalanOrbit = 0.025f;
 
+    [Header("Orbit Animation")]
+    [SerializeField] private float durasiKemunculan = 0.3f;
+
     [Header("Orbit Appearance")]
     [SerializeField] private Material orbitMaterial;
+
     [SerializeField]
     private Color warnaOrbit =
         new Color(0.1f, 0.8f, 1f, 1f);
@@ -41,6 +41,16 @@ public class AtomOrbitController : MonoBehaviour
         new List<LineRenderer>();
 
     private int jumlahKulitAktif = 0;
+    private Coroutine animasiAktif;
+
+    private void OnDisable()
+    {
+        if (animasiAktif != null && Application.isPlaying)
+        {
+            StopCoroutine(animasiAktif);
+            animasiAktif = null;
+        }
+    }
 
     public void TampilkanOrbit(int jumlahElektron)
     {
@@ -87,6 +97,7 @@ public class AtomOrbitController : MonoBehaviour
             line.useWorldSpace = false;
             line.loop = true;
             line.positionCount = jumlahSegmen;
+
             line.startWidth = ketebalanOrbit;
             line.endWidth = ketebalanOrbit;
 
@@ -97,9 +108,7 @@ public class AtomOrbitController : MonoBehaviour
             line.numCornerVertices = 4;
 
             if (orbitMaterial != null)
-            {
                 line.sharedMaterial = orbitMaterial;
-            }
 
             Quaternion rotasiKulit = Quaternion.Euler(
                 i * 25f,
@@ -121,18 +130,70 @@ public class AtomOrbitController : MonoBehaviour
                     Mathf.Sin(sudut) * radius
                 );
 
-                Vector3 titikAkhir =
-                    rotasiKulit * titikAwal;
-
-                line.SetPosition(j, titikAkhir);
+                line.SetPosition(
+                    j,
+                    rotasiKulit * titikAwal
+                );
             }
 
             daftarOrbit.Add(line);
         }
+
+        if (Application.isPlaying)
+        {
+            animasiAktif = StartCoroutine(
+                AnimasiKemunculanOrbit()
+            );
+        }
+    }
+
+    private IEnumerator AnimasiKemunculanOrbit()
+    {
+        float waktu = 0f;
+
+        while (waktu < durasiKemunculan)
+        {
+            waktu += Time.unscaledDeltaTime;
+
+            float progress = durasiKemunculan <= 0f
+                ? 1f
+                : Mathf.Clamp01(waktu / durasiKemunculan);
+
+            float ukuran = Mathf.SmoothStep(
+                0f,
+                1f,
+                progress
+            );
+
+            foreach (LineRenderer orbit in daftarOrbit)
+            {
+                if (orbit != null)
+                {
+                    orbit.transform.localScale =
+                        Vector3.one * ukuran;
+                }
+            }
+
+            yield return null;
+        }
+
+        foreach (LineRenderer orbit in daftarOrbit)
+        {
+            if (orbit != null)
+                orbit.transform.localScale = Vector3.one;
+        }
+
+        animasiAktif = null;
     }
 
     private void HapusOrbit()
     {
+        if (animasiAktif != null && Application.isPlaying)
+        {
+            StopCoroutine(animasiAktif);
+            animasiAktif = null;
+        }
+
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
             Transform anak = transform.GetChild(i);
@@ -159,9 +220,7 @@ public class AtomOrbitController : MonoBehaviour
             : Mathf.Clamp(jumlahKulitDebug, 0, shellRadii.Length);
 
         for (int i = 0; i < jumlah; i++)
-        {
             GambarDebugOrbit(i);
-        }
     }
 
     private void GambarDebugOrbit(int index)
@@ -205,11 +264,7 @@ public class AtomOrbitController : MonoBehaviour
                 rotasiKulit * titikB
             );
 
-            Debug.DrawLine(
-                titikA,
-                titikB,
-                warnaOrbit
-            );
+            Debug.DrawLine(titikA, titikB, warnaOrbit);
         }
     }
 
@@ -223,9 +278,7 @@ public class AtomOrbitController : MonoBehaviour
             : Mathf.Clamp(jumlahKulitDebug, 0, shellRadii.Length);
 
         for (int i = 0; i < jumlah; i++)
-        {
             GambarGizmoOrbit(i);
-        }
     }
 
     private void GambarGizmoOrbit(int index)

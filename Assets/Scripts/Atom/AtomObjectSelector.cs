@@ -1,6 +1,8 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
+using UnityEngine.EventSystems;
 
 public class AtomObjectSelector : MonoBehaviour
 {
@@ -18,6 +20,13 @@ public class AtomObjectSelector : MonoBehaviour
     [Header("Penanda Titik Pusat")]
     [SerializeField] private Transform pivotMarker;
     [SerializeField] private float ukuranMarker = 0.12f;
+
+    [Header("Panel Detail Objek")]
+    [SerializeField] private TMP_Text textJudulDetail;
+    [SerializeField] private TMP_Text textNamaPartikel;
+    [SerializeField] private TMP_Text textMuatanPartikel;
+    [SerializeField] private TMP_Text textLokasiPartikel;
+    [SerializeField] private TMP_Text textPenjelasanPartikel;
 
     private GameObject objekTerpilih;
     private Renderer rendererTerpilih;
@@ -47,6 +56,8 @@ public class AtomObjectSelector : MonoBehaviour
             pivotMarker.gameObject.SetActive(false);
             pivotMarker.localScale = Vector3.one * ukuranMarker;
         }
+
+        TampilkanInformasiKosong();
     }
 
     void Update()
@@ -68,14 +79,11 @@ public class AtomObjectSelector : MonoBehaviour
 
     void PilihObjek()
     {
-        // Abaikan klik yang dilakukan pada UI.
-        if (UnityEngine.EventSystems.EventSystem.current != null)
+        // Abaikan klik pada UI.
+        if (EventSystem.current != null &&
+            EventSystem.current.IsPointerOverGameObject())
         {
-            if (UnityEngine.EventSystems.EventSystem.current
-                .IsPointerOverGameObject())
-            {
-                return;
-            }
+            return;
         }
 
         Camera kameraRaycast = cameraSwitcher != null
@@ -105,7 +113,8 @@ public class AtomObjectSelector : MonoBehaviour
 
             objekTerpilih = objekBaru;
 
-            rendererTerpilih = objekTerpilih.GetComponent<Renderer>();
+            rendererTerpilih =
+                objekTerpilih.GetComponent<Renderer>();
 
             if (rendererTerpilih == null)
             {
@@ -118,40 +127,133 @@ public class AtomObjectSelector : MonoBehaviour
                 rendererTerpilih.GetPropertyBlock(propertyBlockAsli);
                 rendererTerpilih.GetPropertyBlock(propertyBlockSeleksi);
 
-                propertyBlockSeleksi.SetColor(BaseColorID, warnaSeleksi);
-                propertyBlockSeleksi.SetColor(ColorID, warnaSeleksi);
+                propertyBlockSeleksi.SetColor(
+                    BaseColorID, warnaSeleksi);
+
+                propertyBlockSeleksi.SetColor(
+                    ColorID, warnaSeleksi);
 
                 propertyBlockSeleksi.SetColor(
                     EmissionColorID,
                     warnaSeleksi * intensitasEmissionSeleksi
                 );
 
-                rendererTerpilih.SetPropertyBlock(propertyBlockSeleksi);
+                rendererTerpilih.SetPropertyBlock(
+                    propertyBlockSeleksi);
             }
 
             if (cameraSwitcher != null)
                 cameraSwitcher.FokusKeObjek(objekTerpilih.transform);
 
             if (cameraOrbitController != null)
-                cameraOrbitController.FokusKeTarget(objekTerpilih.transform);
+                cameraOrbitController.FokusKeTarget(
+                    objekTerpilih.transform);
 
             if (pivotMarker != null)
             {
-                pivotMarker.position = objekTerpilih.transform.position;
+                pivotMarker.position =
+                    objekTerpilih.transform.position;
+
                 pivotMarker.gameObject.SetActive(true);
             }
+
+            PerbaruiInformasiPartikel(objekTerpilih.name);
 
             Debug.Log("Objek terpilih: " + objekTerpilih.name);
         }
         else
         {
-            // Klik kosong hanya menghilangkan seleksi.
-            // Kamera tidak dikembalikan ke posisi awal.
             BatalkanSeleksiTanpaResetKamera();
         }
     }
 
-    // MEMBATALKAN SELEKSI DAN FOKUS KAMERA
+    void PerbaruiInformasiPartikel(string namaObjek)
+    {
+        if (namaObjek.Contains("PF_Proton"))
+        {
+            AturInformasi(
+                "INFORMASI PROTON",
+                "Proton",
+                "+1 (Positif)",
+                "Inti atom (nukleus)",
+                "Proton merupakan partikel subatom bermuatan positif. Jumlah proton menentukan nomor atom dan identitas suatu unsur."
+            );
+        }
+        else if (namaObjek.Contains("PF_Neutron"))
+        {
+            AturInformasi(
+                "INFORMASI NEUTRON",
+                "Neutron",
+                "0 (Netral)",
+                "Inti atom (nukleus)",
+                "Neutron merupakan partikel subatom yang tidak memiliki muatan listrik. Neutron berperan dalam kestabilan inti atom."
+            );
+        }
+        else if (namaObjek.Contains("PF_Electron"))
+        {
+            AturInformasi(
+                "INFORMASI ELEKTRON",
+                "Elektron",
+                "-1 (Negatif)",
+                "Kulit elektron di sekitar inti atom",
+                "Elektron merupakan partikel subatom bermuatan negatif. Elektron berperan dalam ikatan kimia dan sifat listrik suatu atom."
+            );
+        }
+        else
+        {
+            AturInformasi(
+                "INFORMASI OBJEK",
+                namaObjek,
+                "Tidak diketahui",
+                "Tidak diketahui",
+                "Objek ini belum memiliki informasi partikel."
+            );
+        }
+    }
+
+    void AturInformasi(
+        string judul,
+        string nama,
+        string muatan,
+        string lokasi,
+        string penjelasan)
+    {
+        if (textJudulDetail != null)
+            textJudulDetail.text = judul;
+
+        if (textNamaPartikel != null)
+            textNamaPartikel.text = "Nama: " + nama;
+
+        if (textMuatanPartikel != null)
+            textMuatanPartikel.text = "Muatan: " + muatan;
+
+        if (textLokasiPartikel != null)
+            textLokasiPartikel.text = "Lokasi: " + lokasi;
+
+        if (textPenjelasanPartikel != null)
+            textPenjelasanPartikel.text =
+                "Penjelasan: " + penjelasan;
+    }
+
+    void TampilkanInformasiKosong()
+    {
+        if (textJudulDetail != null)
+            textJudulDetail.text = "INFORMASI PARTIKEL";
+
+        if (textNamaPartikel != null)
+            textNamaPartikel.text = "Nama: -";
+
+        if (textMuatanPartikel != null)
+            textMuatanPartikel.text = "Muatan: -";
+
+        if (textLokasiPartikel != null)
+            textLokasiPartikel.text = "Lokasi: -";
+
+        if (textPenjelasanPartikel != null)
+            textPenjelasanPartikel.text =
+                "Klik partikel pada atom untuk melihat informasi.";
+    }
+
     void BatalkanSeleksi()
     {
         if (rendererTerpilih != null && propertyBlockAsli != null)
@@ -170,7 +272,6 @@ public class AtomObjectSelector : MonoBehaviour
         rendererTerpilih = null;
     }
 
-    // MEMBATALKAN SELEKSI TANPA MENGUBAH KAMERA
     void BatalkanSeleksiTanpaResetKamera()
     {
         if (rendererTerpilih != null && propertyBlockAsli != null)
@@ -181,6 +282,8 @@ public class AtomObjectSelector : MonoBehaviour
 
         objekTerpilih = null;
         rendererTerpilih = null;
+
+        TampilkanInformasiKosong();
     }
 
     void OnDisable()
