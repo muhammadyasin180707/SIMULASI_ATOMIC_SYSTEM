@@ -1,6 +1,8 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class CameraOrbitController : MonoBehaviour
 {
@@ -66,9 +68,6 @@ public class CameraOrbitController : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (Mouse.current == null)
-            return;
-
         if (cameraSwitcher != null &&
             cameraSwitcher.SedangTransisi)
             return;
@@ -78,10 +77,88 @@ public class CameraOrbitController : MonoBehaviour
         if (kameraAktif == null)
             return;
 
-        // ORBIT: tombol kanan mouse
-        if (Mouse.current.rightButton.isPressed)
+        // Prioritaskan input layar sentuh jika sedang digunakan.
+        bool sentuhanDiproses = ProsesTouchscreen();
+
+        // Jika tidak ada sentuhan, gunakan kontrol mouse.
+        if (!sentuhanDiproses && Mouse.current != null)
         {
-            Vector2 gerakan = Mouse.current.delta.ReadValue();
+            // ORBIT: tombol kanan mouse
+            if (Mouse.current.rightButton.isPressed)
+            {
+                Vector2 gerakan = Mouse.current.delta.ReadValue();
+
+                sudutHorizontal +=
+                    gerakan.x * sensitivitasMouse * 0.1f;
+
+                sudutVertikal -=
+                    gerakan.y * sensitivitasMouse * 0.1f;
+
+                sudutVertikal = Mathf.Clamp(
+                    sudutVertikal,
+                    batasSudutBawah,
+                    batasSudutAtas
+                );
+            }
+
+            // PAN: tombol tengah mouse
+            if (Mouse.current.middleButton.isPressed)
+            {
+                Vector2 gerakanPan =
+                    Mouse.current.delta.ReadValue();
+
+                Quaternion rotasiPan = Quaternion.Euler(
+                    sudutVertikal,
+                    sudutHorizontal,
+                    0f
+                );
+
+                Vector3 kanan = rotasiPan * Vector3.right;
+                Vector3 atas = rotasiPan * Vector3.up;
+
+                offsetPan += (
+                    -kanan * gerakanPan.x
+                    - atas * gerakanPan.y
+                ) * sensitivitasPan;
+            }
+
+            // ZOOM: scroll mouse
+            float scroll = Mouse.current.scroll.ReadValue().y;
+
+            jarak -= scroll * kecepatanZoom * 0.002f;
+
+            jarak = Mathf.Clamp(
+                jarak,
+                jarakMinimum,
+                jarakMaksimum
+            );
+        }
+
+        TerapkanPosisiKamera(kameraAktif);
+    }
+
+    private bool ProsesTouchscreen()
+    {
+        if (Touchscreen.current == null)
+            return false;
+
+        List<TouchControl> sentuhanAktif =
+            new List<TouchControl>();
+
+        foreach (var touch in Touchscreen.current.touches)
+        {
+            if (touch.press.isPressed)
+                sentuhanAktif.Add(touch);
+        }
+
+        if (sentuhanAktif.Count == 0)
+            return false;
+
+        // SATU JARI: ORBIT KAMERA
+        if (sentuhanAktif.Count == 1)
+        {
+            Vector2 gerakan =
+                sentuhanAktif[0].delta.ReadValue();
 
             sudutHorizontal +=
                 gerakan.x * sensitivitasMouse * 0.1f;
@@ -95,11 +172,23 @@ public class CameraOrbitController : MonoBehaviour
                 batasSudutAtas
             );
         }
-
-        // PAN: tombol tengah mouse
-        if (Mouse.current.middleButton.isPressed)
+        // DUA JARI: PAN DAN PINCH ZOOM
+        else if (sentuhanAktif.Count >= 2)
         {
-            Vector2 gerakanPan = Mouse.current.delta.ReadValue();
+            Vector2 posisi1 =
+                sentuhanAktif[0].position.ReadValue();
+
+            Vector2 posisi2 =
+                sentuhanAktif[1].position.ReadValue();
+
+            Vector2 delta1 =
+                sentuhanAktif[0].delta.ReadValue();
+
+            Vector2 delta2 =
+                sentuhanAktif[1].delta.ReadValue();
+
+            // PAN: menggeser tampilan dengan dua jari
+            Vector2 gerakanPan = (delta1 + delta2) * 0.5f;
 
             Quaternion rotasiPan = Quaternion.Euler(
                 sudutVertikal,
@@ -114,20 +203,31 @@ public class CameraOrbitController : MonoBehaviour
                 -kanan * gerakanPan.x
                 - atas * gerakanPan.y
             ) * sensitivitasPan;
+
+            // ZOOM: mencubit atau merenggangkan dua jari
+            float jarakSekarang =
+                Vector2.Distance(posisi1, posisi2);
+
+            float jarakSebelumnya =
+                Vector2.Distance(
+                    posisi1 - delta1,
+                    posisi2 - delta2
+                );
+
+            float perubahanZoom =
+                jarakSekarang - jarakSebelumnya;
+
+            jarak -=
+                perubahanZoom * kecepatanZoom * 0.002f;
+
+            jarak = Mathf.Clamp(
+                jarak,
+                jarakMinimum,
+                jarakMaksimum
+            );
         }
 
-        // ZOOM: scroll mouse
-        float scroll = Mouse.current.scroll.ReadValue().y;
-
-        jarak -= scroll * kecepatanZoom * 0.002f;
-
-        jarak = Mathf.Clamp(
-            jarak,
-            jarakMinimum,
-            jarakMaksimum
-        );
-
-        TerapkanPosisiKamera(kameraAktif);
+        return true;
     }
 
     private Camera GetKameraAktif()
