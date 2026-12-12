@@ -108,8 +108,8 @@ public class SimulationTimeController : MonoBehaviour
         if (teksTombol != null)
         {
             teksTombol.text = sedangPause
-                ? "RESUME"
-                : "PAUSE";
+                ? "LANJUT"
+                : "JEDA";
         }
 
         if (teksKecepatan != null)
